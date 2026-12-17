@@ -1,0 +1,96 @@
+def legacyApi=file(providers.gradleProperty('pandaJar').get())
+def modernApi=fileTree(providers.gradleProperty('paperLibs').get()){ include '**/*.jar' }
+def java8exe=providers.gradleProperty('java8').get()
+subprojects {
+    apply plugin:'java'
+    group='shop.arcadialife.fk'
+    version='0.2.0-dev'
+    tasks.withType(JavaCompile).configureEach {
+        options.release=project.name=='platform-modern'?25:8
+        options.encoding='UTF-8'
+        options.compilerArgs.addAll(['-proc:none','-Xlint:-options'])
+    }
+    boolean legacy=name=='platform-legacy'
+    boolean spi=name=='core-spi'
+    if(!spi) {
+        sourceSets.main.java.srcDir(rootProject.file('shared/src/main/java'))
+        if(legacy) {
+            sourceSets.main.java.srcDir(rootProject.file('../phase2-compat17/src'))
+            sourceSets.main.java.exclude('**/*Test*.java','**/*Checks.java')
+        }
+        dependencies {
+            implementation project(':core-spi')
+            compileOnly legacy?files(legacyApi):modernApi
+        }
+        tasks.jar {
+            archiveBaseName=legacy?'ArcadiaFK-Legacy':'ArcadiaFK-Modern'
+            from(project(':core-spi').sourceSets.main.output)
+        }
+    }
+    sourceSets {
+        checks {
+            java.srcDir(rootProject.file('checks'))
+            java.include(spi?'BridgeChecks.java':'ApiChecks.java')
+            compileClasspath += files(tasks.jar) + sourceSets.main.compileClasspath
+            runtimeClasspath += compileClasspath
+        }
+    }
+    (name=='platform-modern' ? [25] : [8,25]).each { jvm ->
+        def t=tasks.register('verifyJava'+jvm,JavaExec) {
+            dependsOn tasks.jar, tasks.checksClasses
+            classpath=sourceSets.checks.runtimeClasspath
+            if(jvm==8) executable=java8exe
+            mainClass='shop.arcadialife.fk.platform.'+(spi?'BridgeChecks':'ApiChecks')
+            maxHeapSize='96m'
+            if(!spi) args(legacy?'52':'69')
+        }
+        tasks.check.dependsOn t
+    }
+}
+project(':core-spi') {
+    // All integration sources are READ-ONLY dependencies; QA classes go only to this build folder.
+    sourceSets {
+        qaCore {
+            java.srcDirs=['../../phase2-rules/src/main/java',
+                          '../../phase2-config-stats/src/main/java',
+                          '../../phase2-rules/integration/src/main/java',
+                          '../../../phase1/plugins/common/src/main/java']
+            java.include('**/Json.java','**/core/**')
+            resources.srcDir('../../phase2-rules/integration/src/qa/resources')
+            resources.include('META-INF/services/*')
+            compileClasspath += sourceSets.main.output
+        }
+    }
+}
+configure([project(':platform-legacy'),project(':platform-modern')]) {
+    boolean legacy = project.name=='platform-legacy'
+    def qa=tasks.register('qaJar',Jar) {
+        archiveBaseName=legacy?'ArcadiaFK-Legacy-QA':'ArcadiaFK-Modern-QA'
+        archiveVersion='0.2.0-dev'
+        destinationDirectory=rootProject.layout.buildDirectory.dir('qa')
+        duplicatesStrategy=DuplicatesStrategy.FAIL
+        from(sourceSets.main.output)
+        from(project(':core-spi').sourceSets.main.output)
+        from(project(':core-spi').sourceSets.qaCore.output)
+    }
+    sourceSets {
+        receipt {
+            java.srcDir(rootProject.file('checks'))
+            java.include('AssemblyChecks.java')
+            compileClasspath=files(qa)
+            runtimeClasspath=output+files(qa)
+        }
+    }
+    (legacy ? [8,25] : [25]).each { jvm ->
+        def t=tasks.register('verifyAssembly'+jvm,JavaExec) {
+            dependsOn qa, tasks.receiptClasses
+            classpath=sourceSets.receipt.runtimeClasspath
+            if(jvm==8) executable=java8exe
+            mainClass='shop.arcadialife.fk.platform.AssemblyChecks'
+            maxHeapSize='96m'
+            args(legacy?'legacy':'modern',rootProject.file('../phase2-config-stats/fixtures/game.example.json'),
+                 project.layout.buildDirectory.dir('generated-test-'+jvm).get().asFile)
+        }
+        tasks.check.dependsOn t
+    }
+}

@@ -1,0 +1,63 @@
+# ─── Arcadia Fallen Kingdoms : ce qui ne va JAMAIS dans git ───────────────────
+
+# Secrets (jetons, clés, mots de passe)
+/secrets/
+*.env
+.env*
+!*.env.exemple
+secrets.php
+*.secret
+forwarding.secret
+*.key
+*.pem
+*.pfx
+/deploiement/secrets_droits_avant.acl
+
+# Logiciels téléchargés ou installés (Java, PHP, MariaDB…) et données locales
+/tools/
+/runtime/
+/downloads/
+/archives/
+**/node_modules/
+**/.gradle/
+**/build/
+*.jar
+*.class
+*.log
+**/logs/
+*.db
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.mca
+*.dat
+*.dat_old
+
+# Bot Discord : configuration locale et état
+/discord-bot/config.json
+/discord-bot/data/
+
+# ─── dev\ (session Codex) : uniquement le code, pas les recettes générées ─────
+# Les dossiers de recette (mondes, serveurs de test, reçus, journaux) pèsent ~14 Go.
+/dev/**
+!/dev/**/
+!/dev/**/*.java
+!/dev/**/*.kts
+!/dev/**/*.gradle
+!/dev/**/*.mjs
+!/dev/**/*.cjs
+!/dev/**/*.mts
+!/dev/**/*.ts
+!/dev/**/*.js
+!/dev/**/*.md
+!/dev/**/*.ps1
+!/dev/**/*.sql
+!/dev/**/CHECKS.txt
+!/dev/**/package.json
+!/dev/**/package-lock.json
+!/dev/**/tsconfig.json
+!/dev/**/src/**
+/dev/**/build/
+/dev/**/work/
+/dev/**/vendor-source/
+/dev/**/node_modules/

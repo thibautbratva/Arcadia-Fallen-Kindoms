@@ -1,0 +1,22 @@
+plugins { id 'java-library' }
+group = 'shop.arcadialife.fk'
+version = '0.1.0'
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(8)
+    options.compilerArgs.addAll(['-Xlint:all,-options','-Werror'])
+}
+['8':'C:/Program Files/Java/jre1.8.0_503/bin/java.exe','25':'C:/MinecraftFK/runtime/jdk-25/bin/java.exe'].each { label, jvm ->
+    def fixture = tasks.register("rulesOnJava${label}", JavaExec) {
+        group = 'verification'
+        dependsOn testClasses
+        executable = jvm
+        classpath = sourceSets.test.runtimeClasspath
+        mainClass.set('shop.arcadialife.fk.core.rules.RuleChecks')
+        maxHeapSize = '64m'
+    }
+    tasks.test { dependsOn fixture }
+    tasks.check { dependsOn fixture }
+}
+// Les tests hors ligne sont des points d'entrée Java autonomes (sans moteur JUnit).
+tasks.test { enabled = false }

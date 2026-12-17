@@ -1,0 +1,5 @@
+# Arcadia FK - isolated native checkpoint lifecycle
+
+Use `node .\run.mjs --isolated --eula-reviewed` on Machine 141 with the pinned Paper 26.3 #277 and Arcadia assembly already present. Requires >7 GiB free and no other Java process. The harness verifies a sole 127.0.0.1:35873 Java listener, never contacts the orchestration API, and shuts down each disposable child before starting the next. Do not copy fixture artifacts to production.
+
+The two boots use the checked-in SlotPlugin bootstrap, patched in a fixture copy at only its binding line. A synthetic paid match records one kill/death, scoreboard point, and clock on the Bukkit main thread. A cold second process accepts only a matching PauseStore receipt, verifies PAUSED prevents ticks, and resumes at the next tick with a monotonically increasing stat sequence. The two processes use separate directories, and the checkpoint file is copied and hashed. The SHA for the world is a fixed synthetic witness, not a physical world receipt. A runner PASS does not attest native player commands, physical game events, restored terrain/inventory, crash durability, or a production-ready standalone plugin.

@@ -1,0 +1,2 @@
+rootProject.name='ArcadiaFK-Platform'
+include 'core-spi', 'platform-legacy', 'platform-modern'

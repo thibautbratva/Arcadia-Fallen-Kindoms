@@ -1,0 +1,15 @@
+const fs=require('fs'),cp=require('child_process'),path=require('path'),assert=require('assert/strict');
+const run=(file,args)=>cp.spawnSync(process.execPath,[file,...args],{windowsHide:true,encoding:'utf8'});
+const root=fs.readdirSync('.').find(f=>f.startsWith('human-drycheck-'));
+assert.ok(root);
+const stage=run('prepare-human.cjs',['--prepare-offline',path.join(root,'synthetic.json')]);
+assert.equal(stage.status,0,stage.stderr);
+const receipt=JSON.parse(stage.stdout);
+const check=run('human-launch.cjs',['--check',receipt.stage]);
+assert.equal(check.status,0,check.stderr);
+assert.equal(JSON.parse(check.stdout).canLaunch,false);
+const bad=run('human-launch.cjs',['--start-local',receipt.stage,'--confirm-local-only']);
+assert.notEqual(bad.status,0);
+assert.ok(!fs.existsSync(path.join(receipt.stage,'used.json')),'Refusal created use marker');
+console.log('PASS valid synthetic roster accepted only as offline plan; unapproved local start refused without opening a socket');
+console.log('Synthetic stage ID: '+receipt.stage);

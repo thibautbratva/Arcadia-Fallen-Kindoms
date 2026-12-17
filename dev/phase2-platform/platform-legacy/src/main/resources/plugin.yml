@@ -1,0 +1,8 @@
+name: ArcadiaFK
+main: shop.arcadialife.fk.platform.SlotPlugin
+version: '0.2.0-dev'
+depend: [ArcadiaGuard]
+commands:
+  fk:
+    description: Commandes de partie Fallen Kingdoms
+    usage: /fk <start|pause|resume|stop|kick|assign>

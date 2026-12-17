@@ -1,0 +1,7 @@
+# ArcadiaFK Paper 26.3 - candidat jeu privé
+
+Compiler : node .\build.cjs (Java 25 pour Paper, Java 8 bytecode pour le moteur partagé). N utilise pas les JAR de recette comme dépendances ; reconstruit directement le fournisseur FkFactory depuis les sources, avec des métadonnées fixes et ordre stable. Classe d entrée normale SlotPlugin, déclaration de commande /fk et dépendance obligatoire ArcadiaGuard. Aucun MatchEvents/NativeCheckpoint/identité ou jeton fictif dans le JAR.
+
+Sans ces conditions le plugin refuse d activer son jeu : ArcadiaGuard actif, serveur lié exclusivement à 127.0.0.1:30001 ou :30002, backend en online-mode=false derrière le proxy authentifié, option JVM arcadia.slot.enable=true et arcadia.slot.port correspondant exactement, game.json injecté valide et version 26.3. Ce verrou ne remplace ni ArcadiaGuard ni le proxy ; ne jamais publier ou élargir le port backend.
+
+La recette de démarrage (node .\smoke.mjs --private-smoke --eula-reviewed) utilise deux instances jetables séparées avec liste blanche vide, ArcadiaGuard et une config fictive. Exécutée seulement si le JDK25 FK est libre. En fonctionnement réel il reste à relier au contrôleur durable, prouver les événements d état/statistiques de ce JAR et la reprise sur ce JAR non instrumenté, utiliser le proxy/lobby candidats avec vraies identités et mener une partie réelle. Ne pas traiter les tests de jeu précédents (JAR QA) comme une preuve du candidat sans modification.

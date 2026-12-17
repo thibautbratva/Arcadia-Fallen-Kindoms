@@ -1,0 +1,9 @@
+{
+  "site_url": "https://arcadialife.shop/minecraft",
+  "application_id": "ID de l'application Discord (Developer Portal > General Information)",
+  "guild_id": "ID du serveur Discord",
+  "staff_role_id": "ID du rôle staff (peut utiliser /fkadmin)",
+  "salon_statut_id": "ID du salon où le bot tient le message de statut à jour",
+  "salon_resultats_id": "ID du salon des résultats de fin de partie",
+  "salon_parties_id": "ID du salon où les invitations « Rejoindre » sont publiées (facultatif, vide = salon de la commande)"
+}

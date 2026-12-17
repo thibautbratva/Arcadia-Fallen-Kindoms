@@ -1,0 +1,6 @@
+PASS 54 edge checks (strict JSON, queue, version, MOTD, link, grants)
+7096F553DE09847DCBFBA0E3BF970BDF1AD6695F5CA929CF81CF75E6F353A257  ArcadiaProxy
+3D04CE306D698CDB5FB15AA749D4FCFEA9C6ACBD700BD9DC86FBA3F990D72C9F  ArcadiaLobby
+PASS 14 Velocity event checks (real ServerPreConnectEvent, mock identity and transport)
+PASS Node -> Java fixture: FKTEST01 / red / READY / 1.8.9 / 1 slot free / no queue / client 47 allowed, 5 and 777 refused
+PASS two clean plugin packages, no fixture, sources or QA route

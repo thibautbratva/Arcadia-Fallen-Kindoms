@@ -1,0 +1,8 @@
+PASS panda two identical builds and no named QA fixture entries
+PASS paper two identical builds and no named QA fixture entries
+PASS match17-3bB9cI exact candidate, three synthetic clients, capture, guard and shutdown
+PASS match-fEYlUh exact candidate, three synthetic clients, capture, guard and shutdown
+PASS match-DEiwox exact candidate, three synthetic clients, capture, guard and shutdown
+PASS previous offline release evidence and 26.3 restoration seal
+PASS Lisiere isolated stage and launch refusal
+{"offlineEvidenceVerified":true,"releaseAuthorized":false,"distributionBuilt":false,"humanMatchVerified":false,"legacyDurableRestoreVerified":false}

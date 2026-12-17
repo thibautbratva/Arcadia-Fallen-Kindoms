@@ -1,0 +1,12 @@
+PASS production candidate, not deployed ArcadiaLobby-0.3.0-dev.jar 3D04CE306D698CDB5FB15AA749D4FCFEA9C6ACBD700BD9DC86FBA3F990D72C9F
+PASS production candidate, not deployed ArcadiaProxy-0.3.0-dev.jar 7096F553DE09847DCBFBA0E3BF970BDF1AD6695F5CA929CF81CF75E6F353A257
+PASS existing base component, not a new release ArcadiaGuard-Paper-0.1.0.jar D4BC1FF4FF7A854BB3E0EE46B2EACECB06CCFC201492C60ACC6D928C05FCB2A3
+PASS existing base component, not a new release ArcadiaGuard-PandaSpigot-0.1.0.jar C517627CD8D796C53AD26CAE2E4D14DA419D8F9FAE2F40FD9022A0B5AD68C728
+PASS offline gameplay QA only ArcadiaFK-Legacy-offline-QA.jar E7CB083D96887A507774B6487C9D9E5B59169AA292105D9EE482A3221FAFB521
+PASS offline gameplay QA only ArcadiaFK-Modern-offline-QA.jar 9833EDB81FE8D7CC0D414C2B04BDDD5A2E3D1D56A38ECD966E9B18EB408E7193
+PASS worker fixture plugin only ArcadiaFK-Checkpoint-QA.jar C08A5EA5A4E8A6E4A0CBC2B5AD27B2594D129EC9C0CBED96B9C1EBA706BDC78D
+PASS offline 1.7.10 proof fk-test-XG2Tdb / 3 synthetic members routed in & out, 4 HTTP events, 3 frozen jars, archive 35 files.
+PASS offline 1.8.9 proof fk-test-NvNiYL / 3 synthetic members routed in & out, 4 HTTP events, 3 frozen jars, archive 37 files.
+PASS offline 26.3 proof fk-test-tUNwkd / 3 synthetic members routed in & out, 4 HTTP events, 3 frozen jars, archive 68 files.
+PASS 26.3 durable worker evidence incl. sealed bundle/tree; no native legacy durable restore evidence
+{"evidenceVerified":true,"releaseAuthorized":false,"scope":"read-only local evidence; no server launch, deployment or new gameplay test"}

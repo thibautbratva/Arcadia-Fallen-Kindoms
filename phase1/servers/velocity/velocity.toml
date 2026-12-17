@@ -1,0 +1,23 @@
+config-version = "2.9"
+bind = "127.0.0.1:25565"
+motd = "<gold>Arcadia</gold> <white>Fallen Kingdoms</white>"
+show-max-players = 64
+online-mode = true
+force-key-authentication = true
+player-info-forwarding-mode = "BUNGEEGUARD"
+forwarding-secret-file = "forwarding.secret"
+enable-player-address-logging = false
+[servers]
+lobby = "127.0.0.1:30000"
+fk-1 = "127.0.0.1:30001"
+fk-2 = "127.0.0.1:30002"
+try = ["lobby"]
+[forced-hosts]
+[advanced]
+haproxy-protocol = false
+bungee-plugin-message-channel = false
+failover-on-unexpected-server-disconnect = true
+accepts-transfers = false
+enable-reuse-port = false
+[query]
+enabled = false

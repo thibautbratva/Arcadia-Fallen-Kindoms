@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const dir=process.argv[2]||__dirname;
+const source=fs.readFileSync(path.resolve(dir,'run.cjs'),'utf8');
+const scope={require,Buffer,console,process: {on(){}},__dirname:dir};
+vm.runInNewContext(source.slice(0,source.indexOf('if(process.argv[2]'))+'\nthis.api={release,Peer,packet,decode,handshake,uuidOf,str};',scope);
+const {release,Peer,packet,decode,handshake,uuidOf,str}=scope.api;
+assert.equal(release('26.3'),777);assert.equal(decode(handshake(35861,777,2),2)[0],777);
+const b=Object.assign(Object.create(Peer.prototype),{protocol:777,modernStage:'play',play:true,configPasses:1,items:[],privateIn:[],scores:[],tags:{},rows:{},buffer:Buffer.alloc(0)});
+const sends=[];b.send=(id)=>sends.push(id);
+b.feed(Buffer.concat([packet(0x78),packet(0x0f),packet(3),packet(0x32),packet(0x7c,str('Ouvrir mon menu'))]));
+assert.deepEqual(sends,[0x10,0x07,0x03]);assert.equal(b.configPasses,2);assert.equal(b.items.length,2);
+assert.match(source,/version:'26\.3'/);assert.match(source,/config\(panda,ports\.panda,\[\],true\)/);
+assert.match(source,/protocols\[2\],777/);assert.match(source,/configPasses>=3/);
+assert.match(source,/y:-60/);assert.match(source,/6\.5 -60 0\.5/);
+assert.match(source,/loopback-recipe26\.mjs/);
+console.log('PASS 26.3 client, config switch, protocol, slot and coordinates without network');

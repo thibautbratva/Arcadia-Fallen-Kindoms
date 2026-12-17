@@ -1,0 +1,2 @@
+# Arcadia FK : candidats de génération
+Douze graines contrôlées destinées à l'exploration, quatre par version client. Identifiants descriptifs provisoires, pas une promesse sur le terrain. Rayon en blocs depuis le centre. Équipe, accès et bordure sont des paramètres cibles ; aucune position de base n'est proposée avant génération et inspection du terrain. Le client 1.7.10 via Via n'implique pas un générateur natif 1.7.10. Aucun candidat n'est déployable ni publié. `node --test catalog.test.mjs` vérifie uniquement le manifeste.

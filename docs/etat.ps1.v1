@@ -1,0 +1,21 @@
+[CmdletBinding()]
+param()
+$root = 'C:\MinecraftFK'
+$os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+$ports = @()
+$seen = $false
+try {
+    $ports = @(Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object {
+        $_.LocalAddress -eq '127.0.0.1' -and $_.LocalPort -in @(30000,30001,30002,30100,35861,35862,35863,35864)
+    } | Select-Object LocalAddress,LocalPort,OwningProcess)
+    $seen = $true
+} catch {}
+[pscustomobject]@{
+    RootExists = Test-Path -LiteralPath $root -PathType Container
+    FreeGiB = if ($os) { [Math]::Round($os.FreePhysicalMemory / 1MB, 2) }
+    Services = @(Get-Service 'ArcadiaFK*','Arcadia-FK*' -ErrorAction SilentlyContinue | Select-Object Name,Status)
+    LoopbackInspectionSucceeded = $seen
+    LoopbackListeners = $ports
+    Receipts = @(Get-ChildItem -LiteralPath "$root\dev\phase3-lobby-proxy\e2e" -File -Filter 'receipt-*.json' -ErrorAction SilentlyContinue | Select-Object Name,LastWriteTimeUtc)
+    Note = 'A listener alone does not establish slot ownership or readiness.'
+} | ConvertTo-Json -Depth 4

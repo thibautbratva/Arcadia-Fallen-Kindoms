@@ -1,0 +1,6 @@
+name: ArcadiaGuard
+version: '0.1.0'
+main: shop.arcadialife.fk.guard.ArcadiaGuard
+api-version: '1.21'
+load: STARTUP
+description: Verification du forwarding Arcadia sur Paper.

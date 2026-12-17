@@ -1,0 +1,5 @@
+name: ArcadiaGuard
+main: shop.arcadialife.fk.guard.legacy.ArcadiaGuard
+version: 0.1.0
+load: STARTUP
+description: Verification locale BungeeGuard pour PandaSpigot 1.8.8.
