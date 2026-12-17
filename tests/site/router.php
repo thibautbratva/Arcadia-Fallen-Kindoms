@@ -1,6 +1,11 @@
 <?php
 // Routeur du serveur PHP de TEST (php -S). Seul /minecraft/ est servi : les autres boutiques
 // chargeraient les vrais secrets. L'en-tête X-Test-Login ouvre une session joueur (tests uniquement).
+// Garde-fou : sans la variable ARCADIA_MC_TEST_SECRETS, le site chargerait les vrais secrets.
+if (!is_file((string)getenv('ARCADIA_MC_TEST_SECRETS'))) {
+    http_response_code(500);
+    exit("Serveur de test lancé sans ARCADIA_MC_TEST_SECRETS : arrêtez-le et relancez-le avec cette variable.\n");
+}
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 // Logo commun du site (image statique)
 if (preg_match('#^/General/Img/[A-Za-z0-9_.-]+\.(png|jpg|webp)$#', $path)) return false;
