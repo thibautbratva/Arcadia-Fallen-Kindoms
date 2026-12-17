@@ -43,7 +43,7 @@ export function dateFr(saisie: string, maintenant = new Date()): string | null {
 
 export function estStaff(membre: GuildMember | null, cfg: Config): boolean {
   if (!membre) return false;
-  return membre.permissions.has(PermissionFlagsBits.Administrator) || membre.roles.cache.has(cfg.staffRoleId);
+  return membre.permissions.has(PermissionFlagsBits.Administrator) || (cfg.staffRoleId !== '' && membre.roles.cache.has(cfg.staffRoleId));
 }
 
 // Traduit une sous-commande /fk simple en opération du site.

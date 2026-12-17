@@ -8,6 +8,17 @@ Ne me l'envoie pas dans la conversation.
 
 ---
 
+## Où on en est (17 décembre 2026)
+
+- Étapes 1 et 2 **faites** :
+  - le bot « Arcadia FK » est sur le serveur Arcadia, et son jeton est rangé dans `secrets\discord-bot.env` ;
+  - `config.json` est rempli et les commandes `/fk` et `/fkadmin` sont enregistrées ;
+  - un essai de connexion a réussi.
+- Aucun rôle staff dédié : `/fkadmin` est réservé aux administrateurs du serveur (rôle Owners). Pour l'ouvrir à un rôle, mettre son ID dans `staff_role_id` de `discord-bot\config.json`.
+- Étape 3 : le secret du webhook est reçu. **Il manque la clé secrète `sk_test_…`.**
+- Étape 4 : le bloc à coller est prêt, déjà rempli, dans `C:\MinecraftFK\secrets\secrets_php_a_coller.txt`. Il manque encore la clé `sk_test_…` et le Client Secret OAuth de l'application Arcadia FK.
+- Étape 5 : à faire par FileZilla et phpMyAdmin, auxquels je n'ai pas accès.
+
 ## Étape 1 — Créer l'application et le bot Discord (10 minutes)
 
 1. Ouvre https://discord.com/developers/applications et connecte-toi avec ton compte Discord.

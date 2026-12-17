@@ -61,10 +61,11 @@ export function chargerConfig(options: { exigerDiscord?: boolean } = {}): Config
   if (c.siteBotToken.length < 32) erreurs.push('SITE_BOT_TOKEN manquant ou trop court');
   if (options.exigerDiscord !== false) {
     if (!c.discordToken) erreurs.push('DISCORD_TOKEN manquant');
-    for (const [k, v] of [['application_id', c.applicationId], ['guild_id', c.guildId], ['staff_role_id', c.staffRoleId]] as const) {
+    for (const [k, v] of [['application_id', c.applicationId], ['guild_id', c.guildId]] as const) {
       if (!SNOWFLAKE.test(v)) erreurs.push(`${k} invalide`);
     }
-    for (const [k, v] of [['salon_statut_id', c.salonStatutId], ['salon_resultats_id', c.salonResultatsId], ['salon_parties_id', c.salonPartiesId]] as const) {
+    // staff_role_id est facultatif : vide = /fkadmin réservé aux administrateurs du serveur.
+    for (const [k, v] of [['staff_role_id', c.staffRoleId], ['salon_statut_id', c.salonStatutId], ['salon_resultats_id', c.salonResultatsId], ['salon_parties_id', c.salonPartiesId]] as const) {
       if (v && !SNOWFLAKE.test(v)) erreurs.push(`${k} invalide`);
     }
   }
